@@ -1,0 +1,21 @@
+[
+  {
+    "name": "flooding reaches the configured mute escalation",
+    "steps": [
+      { "send": { "update": { "update_id": 1, "message": { "message_id": 1, "date": 0, "chat": { "id": -200, "type": "supergroup", "title": "Community" }, "from": { "id": 4, "is_bot": false, "first_name": "Spammer" }, "text": "one" } } }, "expect": [] },
+      { "send": { "update": { "update_id": 2, "message": { "message_id": 2, "date": 0, "chat": { "id": -200, "type": "supergroup", "title": "Community" }, "from": { "id": 4, "is_bot": false, "first_name": "Spammer" }, "text": "two" } } }, "expect": [] },
+      { "send": { "update": { "update_id": 3, "message": { "message_id": 3, "date": 0, "chat": { "id": -200, "type": "supergroup", "title": "Community" }, "from": { "id": 4, "is_bot": false, "first_name": "Spammer" }, "text": "three" } } }, "expect": [] },
+      { "send": { "update": { "update_id": 4, "message": { "message_id": 4, "date": 0, "chat": { "id": -200, "type": "supergroup", "title": "Community" }, "from": { "id": 4, "is_bot": false, "first_name": "Spammer" }, "text": "four" } } }, "expect": [] },
+      { "send": { "update": { "update_id": 5, "message": { "message_id": 5, "date": 0, "chat": { "id": -200, "type": "supergroup", "title": "Community" }, "from": { "id": 4, "is_bot": false, "first_name": "Spammer" }, "text": "five" } } }, "expect": [
+        { "method": "restrictChatMember", "payload": { "user_id": 4, "permissions": { "can_send_messages": false } } },
+        { "method": "sendMessage", "payload": { "text": "I’ve applied a mute after repeated spam signals." } }
+      ] }
+    ]
+  },
+  {
+    "name": "links receive an immediate warning",
+    "steps": [
+      { "send": { "update": { "update_id": 1, "message": { "message_id": 1, "date": 0, "chat": { "id": -300, "type": "supergroup", "title": "Community" }, "from": { "id": 5, "is_bot": false, "first_name": "Link poster" }, "text": "visit https://example.com" } } }, "expect": [{ "method": "sendMessage", "payload": { "text": "I’ve flagged that message as possible spam. Please slow down and follow the group rules." } }] }
+    ]
+  }
+]

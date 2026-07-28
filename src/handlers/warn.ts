@@ -1,15 +1,16 @@
 import { Composer } from "grammy";
+import type { Ctx } from "../bot.js";
+import { inlineButton, inlineKeyboard } from "../toolkit/index.js";
 
-// SCAFFOLD — generated from the bot blueprint BEFORE the agent runs.
-// Keep a LIVE registration (.command / .callbackQuery / …) so this feature is
-// never an empty stub. Replace the reply body with real logic + copy; if you
-// change the user-facing text, update tests/specs to match EXACTLY.
-// Do NOT rewrite src/bot.ts — buildBot() already auto-loads this module.
+// /warn is implemented with the other permission-sensitive controls. Keep a
+// discoverable button here without registering a second command route.
+const composer = new Composer<Ctx>();
 
-const composer = new Composer();
-
-composer.command("warn", async (ctx) => {
-  await ctx.reply("Issue warning to user with optional reason");
+composer.callbackQuery("warn:guide", async (ctx) => {
+  await ctx.answerCallbackQuery();
+  await ctx.editMessageText("Reply to a member and use /warn with an optional reason to leave a clear moderation record.", {
+    reply_markup: inlineKeyboard([[inlineButton("Back to menu", "menu:main")]]),
+  });
 });
 
 export default composer;

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "admin commands reject private-chat use",
+    "steps": [
+      { "send": { "text": "/mute 7 1h" }, "expect": [{ "method": "sendMessage", "payload": { "text": "This control is for group admins. Ask an admin to run it in the group." } }] },
+      { "send": { "text": "/kick 7" }, "expect": [{ "method": "sendMessage", "payload": { "text": "This control is for group admins. Ask an admin to run it in the group." } }] },
+      { "send": { "text": "/ban 7" }, "expect": [{ "method": "sendMessage", "payload": { "text": "This control is for group admins. Ask an admin to run it in the group." } }] },
+      { "send": { "text": "/trust 7" }, "expect": [{ "method": "sendMessage", "payload": { "text": "This control is for group admins. Ask an admin to run it in the group." } }] },
+      { "send": { "text": "/untrust 7" }, "expect": [{ "method": "sendMessage", "payload": { "text": "This control is for group admins. Ask an admin to run it in the group." } }] },
+      { "send": { "text": "/setwelcome Hello" }, "expect": [{ "method": "sendMessage", "payload": { "text": "This control is for group admins. Ask an admin to run it in the group." } }] },
+      { "send": { "text": "/setrules Be kind" }, "expect": [{ "method": "sendMessage", "payload": { "text": "This control is for group admins. Ask an admin to run it in the group." } }] },
+      { "send": { "text": "/settrigger links 1 warn" }, "expect": [{ "method": "sendMessage", "payload": { "text": "This control is for group admins. Ask an admin to run it in the group." } }] },
+      { "send": { "text": "/stats" }, "expect": [{ "method": "sendMessage", "payload": { "text": "This control is for group admins. Ask an admin to run it in the group." } }] }
+    ]
+  },
+  {
+    "name": "activity log has a clear empty state",
+    "steps": [
+      { "send": { "text": "/log" }, "expect": [{ "method": "sendMessage", "payload": { "text": "No moderation activity yet — actions will appear here." } }] }
+    ]
+  }
+]
