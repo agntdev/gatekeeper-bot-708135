@@ -7,7 +7,7 @@
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Issue warning to user with optional reason"
+              "text": "This control is for group admins. Ask an admin to run it in the group."
             }
           }
         ],

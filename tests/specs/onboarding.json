@@ -1,0 +1,21 @@
+[
+  {
+    "name": "new members are restricted until they verify",
+    "steps": [
+      {
+        "send": { "update": { "update_id": 1, "message": { "message_id": 1, "date": 0, "chat": { "id": -100, "type": "supergroup", "title": "Community" }, "from": { "id": 9, "is_bot": false, "first_name": "Admin" }, "new_chat_members": [{ "id": 2, "is_bot": false, "first_name": "New member" }] } } },
+        "expect": [
+          { "method": "restrictChatMember", "payload": { "user_id": 2, "permissions": { "can_send_messages": false } } },
+          { "method": "sendMessage", "payload": { "text": "Welcome to the group. Read the rules, then confirm you’re human to join the conversation.\n\nRules: Be respectful. Don’t post spam or unsolicited links." } }
+        ]
+      },
+      {
+        "send": { "update": { "update_id": 2, "callback_query": { "id": "verify-2", "from": { "id": 2, "is_bot": false, "first_name": "New member" }, "message": { "message_id": 1000, "date": 0, "chat": { "id": -100, "type": "supergroup", "title": "Community" }, "from": { "id": 42, "is_bot": true, "first_name": "TestBot" }, "text": "welcome" }, "chat_instance": "community", "data": "verify:confirm" } } },
+        "expect": [
+          { "method": "restrictChatMember", "payload": { "user_id": 2, "permissions": { "can_send_messages": true } } },
+          { "method": "editMessageText", "payload": { "text": "You’re verified and can post in the group now." } }
+        ]
+      }
+    ]
+  }
+]

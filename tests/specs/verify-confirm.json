@@ -7,7 +7,7 @@
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Verify new member identity to lift posting restrictions"
+              "text": "You don’t have a pending verification. Ask an admin to welcome you again."
             }
           }
         ],

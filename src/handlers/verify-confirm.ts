@@ -1,17 +1,16 @@
 import { Composer } from "grammy";
+import type { Ctx } from "../bot.js";
+import { inlineButton, inlineKeyboard } from "../toolkit/index.js";
 
-// SCAFFOLD — generated from the bot blueprint BEFORE the agent runs.
-// Keep a LIVE registration (.command / .callbackQuery / …) so this feature is
-// never an empty stub. Replace the reply body with real logic + copy; if you
-// change the user-facing text, update tests/specs to match EXACTLY.
-// Do NOT rewrite src/bot.ts — buildBot() already auto-loads this module.
-// Menu: wire this into /start via registerMainMenuItem({ label: "I’m human", data: "verify:confirm" }) if the toolkit exposes it.
+// Verification is performed by onboarding.ts, where the member-specific
+// challenge is available. This companion action explains the flow from menus.
+const composer = new Composer<Ctx>();
 
-const composer = new Composer();
-
-composer.callbackQuery("verify:confirm", async (ctx) => {
+composer.callbackQuery("verify:status", async (ctx) => {
   await ctx.answerCallbackQuery();
-  await ctx.reply("Verify new member identity to lift posting restrictions");
+  await ctx.editMessageText("New members tap I’m human on their welcome message before they can post.", {
+    reply_markup: inlineKeyboard([[inlineButton("Back to menu", "menu:main")]]),
+  });
 });
 
 export default composer;
